@@ -1,0 +1,67 @@
+{
+  "bodies": [
+    {
+      "name": "Sun",
+      "radius": 3.0,
+      "color": [253, 249, 0, 255],
+      "position": [0.0, 0.0, 0.0],
+      "parent": ""
+    },
+    {
+      "name": "Earth",
+      "radius": 1.45,
+      "color": [0, 121, 241, 255],
+      "semi_major_axis": 34.0,
+      "eccentricity": 0.0167,
+      "inclination": 0.0,
+      "raan": 0.0,
+      "arg_of_perigee": 1.796,
+      "mean_anomaly": 0.0,
+      "mean_motion": 0.08,
+      "position": [0.0, 0.0, 0.0],
+      "parent": "Sun"
+    },
+    // {
+    //   "name": "GPS-SAT-01",
+    //   "radius": 0.05,
+    //   "color": [200, 200, 200, 255],
+    //   "semi_major_axis": 6.0,
+    //   "eccentricity": 0.001,
+    //   "inclination": 0.9599,
+    //   "raan": 0.0,
+    //   "arg_of_perigee": 0.0,
+    //   "mean_anomaly": 0.0,
+    //   "mean_motion": 0.5,
+    //   "position": [0.0, 0.0, 0.0],
+    //   "parent": "Earth"
+    // },
+    // {
+    //   "name": "GPS-SAT-02",
+    //   "radius": 0.05,
+    //   "color": [200, 170, 170, 255],
+    //   "semi_major_axis": 6.0,
+    //   "eccentricity": 0.001,
+    //   "inclination": 0.9599,
+    //   "raan": 2.094,
+    //   "arg_of_perigee": 0.0,
+    //   "mean_anomaly": 0.0,
+    //   "mean_motion": 0.5,
+    //   "position": [0.0, 0.0, 0.0],
+    //   "parent": "Earth"
+    // },
+    // {
+    //   "name": "GPS-SAT-03",
+    //   "radius": 0.05,
+    //   "color": [220, 170, 170, 255],
+    //   "semi_major_axis": 6.0,
+    //   "eccentricity": 0.001,
+    //   "inclination": 0.9599,
+    //   "raan": 4.188,
+    //   "arg_of_perigee": 0.0,
+    //   "mean_anomaly": 0.0,
+    //   "mean_motion": 0.5,
+    //   "position": [0.0, 0.0, 0.0],
+    //   "parent": "Earth"
+    // }
+  ]
+}
