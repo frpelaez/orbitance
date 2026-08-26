@@ -95,3 +95,16 @@ look_at_rotation :: proc(w: ^World, e: Entity, vel: [3]f32) -> linalg.Quaternion
 
 	return world_rot
 }
+
+quaternion_to_axis_angle :: proc(q: linalg.Quaternionf32) -> (axis: [3]f32, angle: f32) {
+    // Normalize just in case
+    q := linalg.quaternion_normalize(q)
+    angle = 2.0 * math.acos(clamp(q.w, f32(-1), f32(1)))
+    s := math.sqrt(max(0, 1.0 - q.w * q.w))
+    if s < 0.0001 {
+        // Angle is near zero — axis doesn't matter
+        return {0, 1, 0}, 0
+    }
+    axis = {q.x / s, q.y / s, q.z / s}
+    return axis, math.to_degrees(angle)
+}

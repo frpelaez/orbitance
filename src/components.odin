@@ -27,9 +27,16 @@ Orbit_Component :: struct {
 	t_acc:           f32, // for trail sampling
 }
 
+Render_Mode :: enum {
+	Sphere,
+	Model,
+}
+
 Render_Component :: struct {
-	radius: f32,
-	color:  [4]u8,
+	radius:      f32,
+	color:       [4]u8,
+	render_mode: Render_Mode,
+	model_scale: f32,
 }
 
 Name_Component :: struct {

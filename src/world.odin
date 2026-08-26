@@ -149,8 +149,8 @@ world_update :: proc(w: ^World, dt: f32) {
 	trail_system(w, scaled_dt)
 }
 
-world_draw :: proc(w: ^World) {
-	render_system(w)
+world_draw :: proc(w: ^World, assets: ^Asset_Store) {
+	render_system(w, assets)
 }
 
 entity_is_descendent_of :: proc(w: ^World, candidate: Entity, target: Entity) -> bool {

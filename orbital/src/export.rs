@@ -8,7 +8,7 @@ use serde::Serialize;
 pub struct ConstellationRecord {
     // Identity
     pub sv_id: String,
-    pub msg_type: String, // "INAV" or "FNAV"
+    pub msg_type: String, // "INAV" or "FNAV" for GAL
 
     // Epoch (ISO 8601 UTC string — unambiguous across time systems)
     pub epoch: String,

@@ -43,7 +43,7 @@ pub fn mean_to_eccentric(mean_anomaly: f64, eccentricity: f64) -> f64 {
 
 #[allow(unused_imports)]
 mod tests {
-    use crate::anomalies::*;
+    use super::*;
 
     #[test]
     fn test_eccentric_to_true() {

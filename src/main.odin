@@ -1,18 +1,42 @@
 package main
 
 import "core:fmt"
+import "core:strings"
 import rl "vendor:raylib"
 
+Asset_Store :: struct {
+	satellite_model:  rl.Model,
+	satellite_loaded: bool,
+}
+
+asset_store_load :: proc(store: ^Asset_Store, satellite_model_path: string) {
+	path := strings.clone_to_cstring(satellite_model_path, context.temp_allocator)
+	store.satellite_model = rl.LoadModel(path)
+	store.satellite_loaded = true
+	fmt.printfln("Assets: loaded satellite model from {}", satellite_model_path)
+}
+
+asset_store_unload :: proc(store: ^Asset_Store) {
+	if store.satellite_loaded {
+		rl.UnloadModel(store.satellite_model)
+		store.satellite_loaded = false
+	}
+}
+
 main :: proc() {
-	screen_width :: i32(1640)
+	screen_width :: i32(1920)
 	screen_height :: screen_width * 9 / 16
+
+	rl.SetConfigFlags({.VSYNC_HINT})
 
 	rl.InitWindow(screen_width, screen_height, "Orbitance - 3D Space Sandbox")
 	defer rl.CloseWindow()
 
-	rl.SetExitKey(.KEY_NULL)
-
 	rl.SetTargetFPS(144)
+
+	assets := Asset_Store{}
+	asset_store_load(&assets, "assets/satellite/10477_Satellite_v1_L3.obj")
+	defer asset_store_unload(&assets)
 
 	world := new(World)
 	defer free(world)
@@ -30,7 +54,7 @@ main :: proc() {
 		fmt.printfln("Galileo: {} active satellites", n)
 	}
 
-	// setup orbit for the corresponding entitieis
+	// setup orbit for the corresponding entities
 	world_init(world)
 
 	for !rl.WindowShouldClose() {
@@ -53,12 +77,12 @@ main :: proc() {
 		rl.BeginMode3D(cc.cam)
 		draw_grid()
 		trail_draw_system(world)
-		render_system(world)
+		render_system(world, &assets)
 		editor_draw_selection(&editor, world)
 		rl.EndMode3D()
 
 		// 2d
-		rl.DrawFPS(screen_width - 80, 10)
+		rl.DrawFPS(rl.GetScreenWidth() - 80, 10)
 		editor_draw_ui(&editor, world, &cc)
 
 		rl.EndDrawing()

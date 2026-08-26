@@ -41,7 +41,7 @@ orbit_system :: proc(w: ^World, dt: f32) {
 	}
 }
 
-render_system :: proc(w: ^World) {
+render_system :: proc(w: ^World, assets: ^Asset_Store) {
 	for i in 0 ..< w.next_entity {
 		e := Entity(i)
 
@@ -51,7 +51,28 @@ render_system :: proc(w: ^World) {
 		if !render_ok do continue
 
 		pos := world_get_position(w, e)
-		rl.DrawSphere(pos, render.radius, cast(rl.Color)render.color)
+		col := transmute(rl.Color)render.color
+
+		switch render.render_mode {
+		case .Sphere:
+			rl.DrawSphere(pos, render.radius, cast(rl.Color)render.color)
+		case .Model:
+			if !assets.satellite_loaded do continue
+
+			rot := world_get_rotation(w, e)
+			// Convert quaternion to axis-angle for DrawModelEx
+			axis, angle := quaternion_to_axis_angle(rot)
+
+			rl.DrawModelEx(
+				assets.satellite_model,
+				pos,
+				axis,
+				angle,
+				{render.model_scale, render.model_scale, render.model_scale},
+				col,
+			)
+		}
+
 	}
 }
 

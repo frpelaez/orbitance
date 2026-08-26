@@ -1,6 +1,6 @@
 use chrono::{DateTime, TimeZone, Utc};
 
-use crate::{anomalies::mean_to_eccentric, kepler::KeplerianElements};
+use crate::kepler::{anomalies::mean_to_eccentric, elements::KeplerianElements};
 
 #[derive(Debug)]
 pub enum ParseLineError {

@@ -1,23 +1,18 @@
-set shell := ["pwsh", "-NoProfile", "-c"]
-
 src_dir := "src"
 build_dir := "build"
-exe := "build/orbitance.exe"
+exe := "build/orbitance"
 
 _ensure_dir:
-    @if (-not (Test-Path {{build_dir}})) { New-Item -ItemType Directory {{build_dir}} | Out-Null }
+	@mkdir -p {{build_dir}}
 
 build: _ensure_dir
-    odin build {{src_dir}} -out:{{exe}} -o:speed
-
-build-debug: _ensure_dir
-    odin build {{src_dir}} -out:{{exe}} -debug
-
+	odin build {{src_dir}} -out:{{exe}} -debug
 run: build
-    ./{{exe}}
+	setsid "./{{exe}}"
 
-run-debug: build-debug
-    ./{{exe}}
-
+build-release: _ensure_dir
+	odin build {{src_dir}} -out:{{exe}} -o:speed
+run-release: build-release
+	setsid "./{{exe}}"
 clean:
-    @if (Test-Path {{exe}}) { Remove-Item {{exe}} }
+	@rm -f {{exe}}

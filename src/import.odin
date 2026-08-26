@@ -5,7 +5,6 @@ import "core:fmt"
 import "core:math"
 import "core:math/linalg"
 import "core:os"
-import "core:strings"
 
 EARTH_RADIUS_KM :: f64(6371.0)
 EARTH_RADIUS_ENGINE :: f32(1.45)
@@ -112,7 +111,16 @@ constellation_load :: proc(w: ^World, path: string) -> (count: int, ok: bool) {
 			},
 		)
 
-		world_add_component(w, e, Render_Component{radius = 0.07, color = {200, 200, 220, 255}})
+		world_add_component(
+			w,
+			e,
+			Render_Component {
+				radius = 0.12,
+				color = {200, 200, 220, 255},
+				render_mode = .Model,
+				model_scale = 0.0002,
+			},
+		)
 
 		// derive semi-major axis and mean motion from broadcast values
 		a_m := sat.sqrt_a * sat.sqrt_a
@@ -141,10 +149,11 @@ constellation_load :: proc(w: ^World, path: string) -> (count: int, ok: bool) {
 
 		count += 1
 		fmt.printfln(
-			"  [OK]   {} | a={:.1f}km | i={:.2f}deg | n={:.6f}rad/s",
+			"  [OK] {} | a={:.1f}km | i={:.2f}deg | r={:2f}deg | n={:.6f}rad/s",
 			sat.sv_id,
 			a_km,
 			math.to_degrees(f64(sat.i0)),
+			math.to_degrees(f64(sat.omega0)),
 			n,
 		)
 	}

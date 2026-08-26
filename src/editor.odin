@@ -252,13 +252,13 @@ editor_draw_inspector :: proc(e: ^Editor, w: ^World) {
 	if e.selected == NO_PARENT do return
 
 	panel_width :: i32(250)
-	panel_height :: i32(900)
 	padding :: i32(10)
 	line_h :: i32(22)
 
 	mouse := rl.GetMousePosition()
 
 	screen_width := rl.GetScreenWidth()
+	panel_height := rl.GetScreenHeight()
 	x := screen_width - panel_width
 	y := i32(40)
 

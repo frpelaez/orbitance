@@ -55,7 +55,8 @@ fn main() {
         let (r, _) = kep.to_eci();
 
         println!(
-            "  {} | a={:.1} km | e={:.6} | i={:.2}deg | r=[{:.0},{:.0},{:.0}] km",
+            "  [{}] E{} | a={:.1} km | e={:.6} | i={:.2}deg | r=[{:.0},{:.0},{:.0}] km",
+            eph.epoch,
             eph.sv_id,
             kep.a,
             kep.e,

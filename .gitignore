@@ -1,3 +1,7 @@
 orbital/target/
 orbital/input/
 orbital/output/
+
+# assets/
+
+build/
